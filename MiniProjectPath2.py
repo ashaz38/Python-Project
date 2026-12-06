@@ -50,6 +50,7 @@ plt.savefig('weather_prediction.png')
 # plt.show()
 plt.close()
 # To solve Question 1
+Y = pandas.to_numeric(dataset_2['Total'].replace(',', '', regex=True))
 combinations = [['Brooklyn Bridge', 'Manhattan Bridge', 'Williamsburg Bridge'],['Brooklyn Bridge', 'Manhattan Bridge', 'Queensboro Bridge'],['Brooklyn Bridge', 'Williamsburg Bridge', 'Queensboro Bridge'],['Manhattan Bridge', 'Williamsburg Bridge', 'Queensboro Bridge']]
 # Testing combinations.
 for bridges in combinations:
