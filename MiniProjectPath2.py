@@ -66,3 +66,36 @@ for bridges in combinations:
     print("\nBridges: ", bridges)
     print("MSE: ", mse)
     print("R2: ", r2)
+# To Solve Question 3
+dataset_2['Total'] = pandas.to_numeric(dataset_2['Total'].replace(',', '', regex=True))
+#Average Traffic , Hint By Prof
+average = dataset_2.groupby('Day')['Total'].mean()
+# Using Days List
+days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+average = average.reindex(days)
+print('\nAverage Bicycle Traffic: ')
+print(average)
+# Graph for visualization
+plt.figure(figsize=(8, 6))
+plt.bar(days, average)
+plt.xlabel('Day of the Week')
+plt.ylabel('Average Bicycle Traffic')
+plt.title('Average Bicycle Traffic by Day')
+plt.savefig('weekly_traffic.png')
+plt.show()
+# Predicting the Day of the Week
+# Bicycle traffic on the four bridges
+X = dataset_2[['Brooklyn Bridge', 'Manhattan Bridge', 'Queensboro Bridge', 'Williamsburg Bridge']]
+Y = dataset_2['Day']
+# Splitting the dataset
+X_train, X_test, Y_train, Y_test = train_test_split(X, Y, test_size=0.2, random_state=42)
+# Model Training
+model = KNeighborsClassifier(n_neighbors=5)
+model.fit(X_train, Y_train)
+predict = model.predict(X_test)
+# Calculating accuracy
+accuracy = accuracy_score(Y_test, predict)
+print("\nDay Prediction Accuracy: ", accuracy)
+print("Accuracy Percentage: ", accuracy * 100)
+
+
