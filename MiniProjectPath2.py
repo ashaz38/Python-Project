@@ -47,4 +47,22 @@ plt.title('Actual vs Predicted Bicycle Traffic')
 plt.legend()
 plt.grid(True)
 plt.savefig('weather_prediction.png')
-plt.show()
+# plt.show()
+plt.close()
+# To solve Question 1
+combinations = [['Brooklyn Bridge', 'Manhattan Bridge', 'Williamsburg Bridge'],['Brooklyn Bridge', 'Manhattan Bridge', 'Queensboro Bridge'],['Brooklyn Bridge', 'Williamsburg Bridge', 'Queensboro Bridge'],['Manhattan Bridge', 'Williamsburg Bridge', 'Queensboro Bridge']]
+# Testing combinations.
+for bridges in combinations:
+    X = dataset_2[bridges]
+    # Splitting again
+    X_train, X_test, Y_train, Y_test = train_test_split(X, Y, test_size=0.2, random_state=42)
+    # Model trainingg again
+    model = LinearRegression()
+    model.fit(X_train, Y_train)
+    predict = model.predict(X_test)
+    # calculating again
+    mse = mean_squared_error(Y_test, predict)
+    r2 = r2_score(Y_test, predict)
+    print("\nBridges: ", bridges)
+    print("MSE: ", mse)
+    print("R2: ", r2)
