@@ -2,7 +2,9 @@ import pandas
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_squared_error, r2_score
-
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score
+import matplotlib.pyplot as plt
 
 ''' 
 The following is the starting code for path2 for data reading to make your first step easier.
@@ -13,7 +15,7 @@ dataset_2['Brooklyn Bridge']      = pandas.to_numeric(dataset_2['Brooklyn Bridge
 dataset_2['Manhattan Bridge']     = pandas.to_numeric(dataset_2['Manhattan Bridge'].replace(',','', regex=True))
 dataset_2['Queensboro Bridge']    = pandas.to_numeric(dataset_2['Queensboro Bridge'].replace(',','', regex=True))
 dataset_2['Williamsburg Bridge']  = pandas.to_numeric(dataset_2['Williamsburg Bridge'].replace(',','', regex=True))
-print(dataset_2.to_string())
+#print(dataset_2.to_string())
 # Weather Info
 X = dataset_2[['High Temp','Low Temp','Precipitation']].copy()
 # Bicycle Traffic
@@ -30,7 +32,6 @@ X_train, X_test, Y_train, Y_test = train_test_split(X, Y, test_size=0.2, random_
 # Model Training
 model = LinearRegression()
 model.fit(X_train, Y_train)
-# Predicting bicycle traffic
 predict = model.predict(X_test)
 # Calculation
 mse = mean_squared_error(Y_test, predict)
@@ -83,7 +84,8 @@ plt.xlabel('Day of the Week')
 plt.ylabel('Average Bicycle Traffic')
 plt.title('Average Bicycle Traffic by Day')
 plt.savefig('weekly_traffic.png')
-plt.show()
+# plt.show()
+plt.close()
 # Predicting the Day of the Week
 # Bicycle traffic on the four bridges
 X = dataset_2[['Brooklyn Bridge', 'Manhattan Bridge', 'Queensboro Bridge', 'Williamsburg Bridge']]
